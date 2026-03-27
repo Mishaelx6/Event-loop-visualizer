@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Loop Visualizer</title>
+    <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body>
+    <header>
+        <h1>Event Loop Visualizer</h1>
+        <p>Interactive JavaScript Event Loop Visualization</p>
+    </header>
+
+    <main>
+        <section class="controls">
+            <button id="runCode">Run Code</button>
+            <button id="stepThrough">Step Through</button>
+            <button id="reset">Reset</button>
+            <select id="exampleCode">
+                <option value="">Choose an example...</option>
+                <option value="simple-setTimeout">Simple setTimeout</option>
+                <option value="promise-chain">Promise Chain</option>
+                <option value="async-await">Async/Await</option>
+                <option value="microtask-vs-macrotask">Microtasks vs Macrotasks</option>
+            </select>
+        </section>
+
+        <section class="code-editor">
+            <h2>Code Editor</h2>
+            <textarea id="codeInput" placeholder="Enter your JavaScript code here..."></textarea>
+        </section>
+
+        <section class="visualization">
+            <div class="event-loop-container">
+                <div class="component" id="callStack">
+                    <h3>Call Stack</h3>
+                    <div class="stack-content"></div>
+                </div>
+                
+                <div class="component" id="heap">
+                    <h3>Heap</h3>
+                    <div class="heap-content"></div>
+                </div>
+                
+                <div class="component" id="taskQueue">
+                    <h3>Task Queue (Macrotasks)</h3>
+                    <div class="queue-content"></div>
+                </div>
+                
+                <div class="component" id="microtaskQueue">
+                    <h3>Microtask Queue</h3>
+                    <div class="queue-content"></div>
+                </div>
+                
+                <div class="component" id="webAPIs">
+                    <h3>Web APIs</h3>
+                    <div class="api-content"></div>
+                </div>
+            </div>
+            
+            <div class="event-loop-indicator">
+                <div class="loop-arrow"></div>
+                <p>Event Loop</p>
+            </div>
+        </section>
+
+        <section class="output">
+            <h2>Output</h2>
+            <div id="consoleOutput"></div>
+        </section>
+    </main>
+
+    <script src="../src/main.js"></script>
+</body>
+</html>
